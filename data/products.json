@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Second-hand Laptop",
+    "price": 15000,
+    "category": "Electronics",
+    "description": "Good condition, 8GB RAM, Intel i5 processor",
+    "seller": "LORDWIG "
+  },
+  {
+    "id": 2,
+    "name": "Calculus Textbook",
+    "price": 450,
+    "category": "Books",
+    "description": "Like new, no highlights or markings",
+    "seller": "UWEN FRY"
+  },
+  {
+    "id": 3,
+    "name": "Nike Hoodie - Size M",
+    "price": 350,
+    "category": "Clothes",
+    "description": "Black hoodie, worn only twice",
+    "seller": "RICHARD LAYMAN"
+  },
+  {
+    "id": 4,
+    "name": "Wireless Mouse",
+    "price": 250,
+    "category": "Electronics",
+    "description": "Logitech M185, barely used",
+    "seller": "XYROX "
+  },
+  {
+    "id": 5,
+    "name": "Smartphone",
+    "price": 8000,
+    "category": "Electronics",
+    "description": "Used smartphone, good condition",
+    "seller": "Rhonk"
+  },
+  {
+    "id": 6,
+    "name": "Ipon 23 pro maxes",
+    "price": 800000,
+    "category": "Electronics",
+    "description": "Used smartphone, good condition",
+    "seller": "LORDWIG$"
+  },
+  {
+    "id": 7,
+    "name": "BABAYE",
+    "price": 1234,
+    "category": "Clothes",
+    "description": "Used smartphone, good condition",
+    "seller": "WRONG KELLY"
+  },
+  {
+    "id": 8,
+    "name": "LV",
+    "price": 12321,
+    "category": "Clothes",
+    "description": "PRETTY",
+    "seller": "LORDWIG$"
+  },
+  {
+    "id": 9,
+    "name": "gucci",
+    "price": 12321,
+    "category": "Clothes",
+    "description": "expensive",
+    "seller": "LORDWIG$"
+  }
+]
