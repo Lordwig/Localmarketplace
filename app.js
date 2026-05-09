@@ -19,23 +19,23 @@ const app = express();
 // Set security HTTP headers
 app.use(helmet());
 
-// Rate limiting (prevent brute force)
-//const limiter = rateLimit({
-  //max: 100,
-  //windowMs: 60 * 60 * 1000, // 1 hour
-  //message: 'Too many requests from this IP, please try again in an hour.'
-//});
-//app.use('/api', limiter);
+// Rate limiting (prevent brute force) – commented out for testing, uncomment when needed
+// const limiter = rateLimit({
+//   max: 100,
+//   windowMs: 60 * 60 * 1000, // 1 hour
+//   message: 'Too many requests from this IP, please try again in an hour.'
+// });
+// app.use('/api', limiter);
 
 // Body parser with size limit
 app.use(express.json({ limit: '10kb' }));
 app.use(cookieParser()); // Parse cookies for JWT
 
-// Uncaught exception test – uncomment this block
-app.use((req, res, next) => {
-  console.log(undefinedVariable); // ReferenceError – variable does not exist
-  next();
-});
+// --- UNCAUGHT EXCEPTION TEST (Comment this out for normal operation) ---
+// app.use((req, res, next) => {
+//   console.log(undefinedVariable); // ReferenceError – variable does not exist
+//   next();
+// });
 
 // Data sanitization against NoSQL injection
 app.use(mongoSanitize());
@@ -53,23 +53,17 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
-// 3) STATIC FILES
+// 3) STATIC FILES (serves public/index.html)
 app.use(express.static(path.join(__dirname, 'public')));
 
 // 4) ROUTES
 app.use('/api/v1/products', productRouter);
 app.use('/api/v1/users', userRouter);
 
-// Serve the index.html for the root route
+// Serve the index.html for the root route (this is optional because express.static already does it)
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
-
-// (Optional) Test uncaught exception – comment out for normal operation
-// app.use((req, res, next) => {
-//   console.log(undefinedVariable); // ReferenceError
-//   next();
-// });
 
 // 5) HANDLE UNDEFINED ROUTES (404)
 app.all('*', (req, res, next) => {
